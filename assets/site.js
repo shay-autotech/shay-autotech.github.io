@@ -14,7 +14,7 @@ const running=new Map();
 const curve='cubic-bezier(.21,.72,.22,1)';
 const landscape=pick('.sg-landscape>img');
 const clamp01=x=>Math.max(0,Math.min(1,x));
-let paintId=0,settleTimer=0,tracked=[];
+let paintId=0,settleTimer=0,tracked=[],pressedPanel=null;
 const activeDialog=()=>siteMenu.open||box.open;
 const reduced=()=>{
  host.dataset.motion=on()?'on':'off';
@@ -111,7 +111,7 @@ function paintScroll(settled=false){
     }
     continue;
   }
-  if(x.mode==='shown')continue;
+  if(x.mode==='shown'||node===pressedPanel)continue;
   const threshold=x.kind==='words'?Math.min(165,height*.24):Math.min(180,r.height*.53,height*.26);
   const depth=bottom-r.top;
   if((depth>=threshold||settled&&depth>=18)&&(x.kind==='words'?node.getBoundingClientRect().bottom:r.bottom)>=top+Math.min(38,r.height*.42)){
@@ -261,6 +261,22 @@ main.addEventListener('toggle',e=>{
  if(e.target.matches('details[open]')&&pick('summary',e.target).matches(':focus,:hover'))rise(pick('p',e.target),4,195,0,.62);
  requestPaint();
 },true);
+// Keep a moving control under the pointer until the press ends.
+main.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return;
+ pressedPanel=e.target.closest('.sg-work,.sg-post,.sg-words');
+ running.get(pressedPanel)?.pause();
+},{passive:true});
+function releasePanel(e){
+ if(!pressedPanel||e.isPrimary===false)return;
+ const fx=running.get(pressedPanel);
+ pressedPanel=null;
+ if(fx?.playState==='paused')fx.play();
+ requestPaint();
+}
+window.addEventListener('pointerup',releasePanel,true);
+window.addEventListener('pointercancel',releasePanel,true);
+window.addEventListener('blur',releasePanel);
 window.addEventListener('scroll',requestPaint,{passive:true});
 window.addEventListener('resize',requestPaint,{passive:true});
 window.addEventListener('pageshow',requestPaint);

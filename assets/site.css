@@ -518,7 +518,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #f4
 #autotech[data-motion=on] .fh-header::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:right center;transform:scaleX(var(--sg-read,0));pointer-events:none}
 #autotech[data-motion=on] .sg-landscape>img{transform:translate3d(0,var(--sg-pan,0px),0) scale(1.115);opacity:var(--sg-fade,1);transform-origin:center center}
 #autotech .sg-landscape{overflow:hidden}#autotech .sg-landscape>img{width:100%;height:100%;object-position:inherit}#autotech[data-motion=on] .sg-words{position:relative}
-#autotech .sg-words:focus-within,#autotech .sg-work:focus-within,#autotech .sg-post:focus-within{opacity:1!important;translate:none!important}
+#autotech :is(.sg-words,.sg-work,.sg-post):focus-within{opacity:1!important}
+#autotech :is(.sg-words,.sg-work,.sg-post):has(:focus-visible){translate:none!important}
 
 
 
