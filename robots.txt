@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shay-autotech.github.io/sitemap.xml

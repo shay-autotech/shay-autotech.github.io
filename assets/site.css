@@ -1,0 +1,607 @@
+html{margin:0;padding:0;color-scheme:dark;background:#080d15;scroll-padding-top:clamp(68px,7.2vw,100px);scrollbar-color:#907849 #0b111d;scrollbar-width:thin}
+body{margin:0;padding:0;color:#f8f6f0;background:#080d15;font:400 16px/1.55 ShayPage,Arial,sans-serif}
+html.modal-open{overflow:hidden}
+html:has(dialog[open]){overflow:hidden}
+img,svg{vertical-align:middle}
+button,a,summary{cursor:pointer;-webkit-tap-highlight-color:#e7c38033}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #f4d89c;outline-offset:3px}
+.skip-link{position:fixed;top:6px;right:12px;padding:10px 20px;background:#f8f6f0;color:#080d15;font-weight:600;z-index:30;transform:translateY(-160%)}
+.skip-link:focus{transform:none}
+.sprite{position:absolute;inset:0 auto auto 0;overflow:hidden;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:720px){html{scroll-padding-top:65px}}
+
+
+@font-face{font-family:ShayPage;src:url(fonts/heebo-he.woff2) format("woff2");font-weight:400 800;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:ShayPage;src:url(fonts/heebo-lt.woff2) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2190-2199;font-display:swap}
+#autotech{width:100%;container-type:inline-size}
+#autotech [hidden]{display:none!important}
+#autotech .fh-product{
+ --bg:#080d15;--black:#060a11;--navy:#101d2d;--cream:#f8f6f0;--body:#ced5df;--low:#b7c1ce;--line:#ffffff22;--gold:#e7c380;--edge:4.65cqw;--round:10px;--light:1;
+ color-scheme:dark;container:shay4/inline-size;isolation:isolate;position:relative;overflow:hidden;
+ background:var(--bg);color:var(--cream);font:400 16px/1.55 ShayPage,Arial,sans-serif;letter-spacing:normal;direction:rtl;text-align:right;
+ width:100%;height:clamp(640px,73cqw,760px);margin-inline:auto;-webkit-font-smoothing:antialiased
+}
+#autotech .fh-scroll{height:100%;position:relative;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#886e43 #0d1420;scroll-padding-top:75px}
+#autotech .fh-product *{box-sizing:border-box}
+#autotech .fh-product :where(p,h1,h2,h3,section,figure,header,nav,footer,main,ol,li,details,summary){padding:0;margin:0;letter-spacing:normal;color:inherit;font:inherit}
+#autotech .fh-product :where(img){display:block;max-width:none;object-fit:cover;border-radius:0}
+#autotech .fh-product :where(:is(button,a)){appearance:none;min-width:0;padding:0;margin:0;border:none;background:none;border-radius:0;box-shadow:none;color:inherit;text-align:inherit;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:.53em;transition:background-color .2s,color .2s}
+#autotech .fh-product :where(:is(button,a),summary):focus-visible{outline:2px solid #fff;outline-offset:-3px}
+#autotech .fh-product :where(svg){flex:none;display:inline-block;vertical-align:middle;width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#autotech .fh-product :where(b,strong){font-weight:630;color:var(--cream)}
+#autotech .fh-product :where(h2){font-size:clamp(29px,3.6cqw,55px);font-weight:620;letter-spacing:-.035em;line-height:1.18;text-wrap:balance}
+#autotech .fh-product :where(h3){font-size:clamp(19px,2.04cqw,29px);font-weight:620;letter-spacing:-.017em;line-height:1.3}
+#autotech .fh-product :where(p){font-size:clamp(16px,1.68cqw,22px);color:var(--body);line-height:1.6;text-wrap:pretty}
+#autotech .fh-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1.55cqw;padding-inline:var(--edge);height:clamp(68px,7.2cqw,100px);background:#060a11fa;border-bottom:1px solid var(--line)}
+#autotech .fh-brand img{width:clamp(91px,10.2cqw,140px);height:auto}
+#autotech .fh-brand{flex:none}
+#autotech .fh-header nav{display:flex;align-items:center;justify-content:space-between;gap:1.8cqw;white-space:nowrap;font-size:clamp(14px,1.39cqw,19px);font-weight:460}
+#autotech .fh-header :is(button,a),#autotech .fh-bottom :is(button,a){min-height:44px}
+#autotech .fh-profiles,#autotech .fh-short{display:flex;align-items:center}
+#autotech .fh-profiles :is(button,a){width:clamp(32px,3.5cqw,49px);font-size:clamp(16px,1.78cqw,25px);color:var(--cream)}
+#autotech .fh-call{white-space:nowrap;font-size:clamp(15px,1.62cqw,22px);font-weight:550;min-height:44px}
+#autotech .fh-call svg,#autotech .fh-text svg{color:var(--gold)}
+#autotech .fh-header .fh-menu{display:none}
+#autotech .fh-hero{padding:clamp(32px,3.95cqw,66px) var(--edge) 3.7cqw;text-align:center;background:radial-gradient(ellipse at 52% 5%,#16253c,#0a111d 47%,#070c14 86%)}
+#autotech .fh-location,#autotech .fh-eyebrow{color:var(--gold);font-size:clamp(14px,1.45cqw,20px);font-weight:510;display:flex;gap:7px;align-items:center}
+#autotech .fh-location{justify-content:center}
+#autotech .fh-location:before,#autotech .fh-location:after,#autotech .fh-eyebrow:before{content:"";height:1px;width:2.44em;background:currentColor;opacity:.66;margin-inline:6px}
+#autotech .fh-eyebrow{margin-bottom:1.05cqw}
+#autotech .fh-eyebrow:before{margin-inline-start:0;width:1.72em}
+#autotech .fh-hero h1{font-size:clamp(42px,5.52cqw,82px);line-height:1.13;font-weight:655;letter-spacing:-.04em;margin:1.25cqw 0 .82cqw}
+#autotech .fh-hero em{font-weight:450;font-style:normal;color:var(--gold);white-space:nowrap}
+#autotech .fh-hero p{font-size:clamp(16px,1.86cqw,25px);text-wrap:balance;line-height:1.46}
+#autotech .fh-services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.32cqw;margin-top:clamp(27px,3.6cqw,57px)}
+#autotech .fh-tile{isolation:isolate;position:relative;overflow:hidden;align-items:end;justify-content:start;height:clamp(265px,30.4cqw,460px);border-radius:var(--round);background:#09111c;padding:0 1.62cqw 1.79cqw;text-align:right;color:var(--body)}
+#autotech .fh-tile img{position:absolute;inset:0;width:100%;height:74%;z-index:-3;filter:brightness(var(--light));transition:transform .25s ease-out;object-position:50% 46%}
+#autotech .fh-tile img[data-img=dash]{object-position:24% center}
+#autotech .fh-tile img[data-img=speaker]{object-position:29% center}
+#autotech .fh-tile img[data-img=camera]{object-position:40% center}
+#autotech .fh-tile:before,#autotech .fh-tile:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#autotech .fh-tile:before{background:linear-gradient(0deg,#050a12 3%,#080f1a 27%,#090f1bcc 39%,#070d1715 64%,transparent 82%)}
+#autotech .fh-tile:after{border-radius:inherit;box-shadow:inset 0 0 0 1px #f4e0be32;transition:box-shadow .22s}
+#autotech .fh-tile>span{display:flex;flex-direction:column;align-items:start;gap:.46cqw;line-height:1.43;font-size:clamp(13.8px,1.42cqw,20px)}
+#autotech .fh-tile b{font-size:clamp(21px,2.27cqw,32px);letter-spacing:-.03em;line-height:1.24}
+#autotech .fh-more{display:flex;align-items:center;gap:9px;color:var(--gold);margin-top:1.18cqw;font-weight:550}
+#autotech .fh-more svg{width:1.44em;height:1.44em;transition:transform .2s}
+#autotech .fh-actions{display:flex;justify-content:center;align-items:center;gap:3.2cqw;margin-top:3cqw}
+#autotech .fh-cta,#autotech .fh-text{font-size:clamp(15px,1.61cqw,21px);font-weight:540;min-height:46px;gap:.64em;line-height:1.38}
+#autotech .fh-cta{background:var(--gold);color:#10141a;min-height:clamp(48px,5.08cqw,68px);padding:.72em 1.46em;font-weight:645;border-radius:6px}
+#autotech .fh-cta svg{width:1.36em;height:1.36em}
+#autotech .fh-about{background:#0a111d;isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;border-block:1px solid var(--line);min-height:41cqw}
+#autotech .fh-about>.sg-landscape{position:absolute;inset:0 auto 0 0;z-index:-2;width:64%;height:100%;object-position:28% 58%}
+#autotech .fh-about:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#0a111d 18%,#0a111d 40%,#0a111df7 45%,#0a111dba 51%,#0a111d38 65%,transparent 78%)}
+#autotech .fh-story{width:51%;padding:5cqw var(--edge) 4.3cqw 1.8cqw}
+#autotech .fh-story p{margin-top:1.27cqw;line-height:1.73;font-size:clamp(16px,1.63cqw,23px)}
+#autotech .fh-story h3{margin-top:2.34cqw}
+#autotech .fh-story h3+p{margin-top:.78cqw}
+#autotech .fh-story :is(button,a),#autotech .fh-faq .fh-text{margin-top:1.55cqw;color:var(--gold);font-size:clamp(15px,1.48cqw,20px)}
+#autotech .fh-projects,#autotech .fh-process,#autotech .fh-faq,#autotech .fh-contact{padding:5.7cqw var(--edge)}
+#autotech .fh-sectionbar{display:flex;justify-content:space-between;align-items:end;margin-bottom:2.6cqw;gap:14px}
+#autotech .fh-filters{display:flex;gap:6px}
+#autotech .fh-filters :is(button,a){font-size:clamp(15px,1.58cqw,21px);padding:.43em .77em;min-height:44px;color:var(--body);border-bottom:2px solid transparent}
+#autotech .fh-filters :is(button,a)[aria-pressed=true]{color:var(--gold);font-weight:620;border-bottom-color:currentColor}
+#autotech .fh-jobs{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+#autotech .fh-photo{position:relative;aspect-ratio:1.7;border-radius:var(--round);overflow:hidden;background:#101c2c}
+#autotech .fh-photo>:is(button,a){position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;overflow:hidden}
+#autotech .fh-photo>:is(button,a) svg{position:absolute;left:11px;top:11px;width:32px;height:32px;color:white;background:#060a11b0;border-radius:50%;padding:7px}
+#autotech .fh-photo img{width:100%;height:100%;object-position:50% 50%;transition:transform .25s}
+#autotech .fh-photo img[data-img=jeep]{object-position:50% 24%}
+#autotech .fh-photo img[data-img=seat]{object-position:50% 80%}
+#autotech .fh-photo img[data-img=honda]{object-position:50% 47%}
+#autotech .fh-photo img[data-img=zeta]{object-position:50% 14%}
+#autotech .fh-photo img[data-img=reverse]{object-position:50% 36%}
+#autotech .fh-swap{display:flex;position:absolute;bottom:12px;right:12px;background:#080d15ed;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#autotech .fh-swap :is(button,a){font-size:clamp(14px,1.42cqw,19px);padding:.5em 1.2em;min-height:42px}
+#autotech .fh-swap :is(button,a)[aria-pressed=true]{background:var(--gold);font-weight:630;color:#10141a}
+#autotech figcaption{display:grid;gap:.27em;color:var(--body);font-size:clamp(15px,1.5cqw,20px);line-height:1.43;margin-top:1.44cqw}
+#autotech figcaption b{font-size:clamp(20px,2.15cqw,32px);letter-spacing:-.024em}
+#autotech .fh-network{display:flex;justify-content:space-between;align-items:center;padding:3.65cqw var(--edge);border-block:1px solid var(--line);background:linear-gradient(110deg,#0d1726,#132338)}
+#autotech .fh-network h2{font-size:clamp(23px,2.65cqw,39px)}
+#autotech .fh-netlinks{display:flex;justify-content:space-between;gap:1.9cqw}
+#autotech .fh-netlinks :is(button,a){display:flex;align-items:center;gap:1cqw;padding:1cqw 1.7cqw 1cqw 0;border-inline-start:1px solid var(--line);font-size:clamp(16px,1.72cqw,25px)}
+#autotech .fh-netlinks span{display:grid;gap:.11em}
+#autotech .fh-netlinks bdi{font-size:clamp(13px,1.3cqw,18px);color:var(--body);text-align:right}
+#autotech .fh-netlinks svg:first-child{width:1.66em;height:1.66em;color:var(--gold)}
+#autotech .fh-netlinks svg:last-child{width:1em;height:1em;align-self:start;margin-top:.24em;color:var(--low)}
+#autotech .fh-process ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3cqw;margin-top:3.2cqw;counter-reset:fhsteps}
+#autotech .fh-process li{display:grid;align-content:start;gap:.55em;counter-increment:fhsteps}
+#autotech .fh-process li:before{content:counter(fhsteps,decimal-leading-zero);direction:ltr;text-align:right;font-size:clamp(18px,2.2cqw,29px);font-weight:440;color:var(--gold);letter-spacing:.04em;padding-top:1.25cqw;border-top:1px solid #e7c38066}
+#autotech .fh-process li b{font-size:clamp(19px,2.04cqw,30px);letter-spacing:-.02em}
+#autotech .fh-process li span{font-size:clamp(15px,1.56cqw,21px);color:var(--body);text-wrap:pretty;line-height:1.64}
+#autotech .fh-extra{display:flex;gap:2.6cqw;align-items:center;margin-top:3.3cqw;border-top:1px solid var(--line);padding-top:1.85cqw;font-size:clamp(15px,1.5cqw,21px);color:var(--body)}
+#autotech .fh-extra>span{color:var(--gold);font-weight:580;border-inline-end:1px solid var(--line);padding-inline-end:2.6cqw}
+#autotech .fh-extra :is(button,a){min-height:44px}
+#autotech .fh-extra :is(button,a)+:is(button,a):before{content:"";width:3px;height:3px;background:var(--gold);border-radius:50%;margin-inline-end:1.7cqw}
+#autotech .fh-faq{display:grid;grid-template-columns:31% 1fr;gap:5cqw}
+#autotech .fh-questions details{border-top:1px solid var(--line)}
+#autotech .fh-questions details:last-child{border-bottom:1px solid var(--line)}
+#autotech .fh-questions summary{display:block;position:relative;list-style:none;padding:1.7cqw 0 1.7cqw 36px;font-size:clamp(17px,1.8cqw,24px);line-height:1.45;font-weight:555;min-height:53px}
+#autotech .fh-questions summary::-webkit-details-marker{display:none}
+#autotech .fh-questions summary:after{position:absolute;left:3px;top:50%;transform:translateY(-50%);font:400 1.39em/1 Arial,sans-serif;color:var(--gold);content:"+"}
+#autotech .fh-questions details[open] summary:after{content:"−"}
+#autotech .fh-questions details[open] summary{color:var(--gold)}
+#autotech .fh-questions p{font-size:clamp(15px,1.56cqw,21px);line-height:1.7;padding:0 0 1.9cqw 29px}
+#autotech .fh-contact{text-align:center;background:radial-gradient(ellipse at 50% 94%,#152943,transparent 83%),#09121f;border-top:1px solid var(--line)}
+#autotech .fh-contact h2{margin:1.2cqw 0 1.5cqw}
+#autotech .fh-contact p{max-width:46em;margin:auto;text-wrap:balance}
+#autotech .fh-contact p+p{margin-top:.3em;color:var(--low);font-size:clamp(15px,1.49cqw,20px)}
+#autotech .fh-bottom{display:flex;gap:2cqw;justify-content:space-between;align-items:center;padding:2.5cqw var(--edge);color:var(--body);font-size:clamp(15px,1.5cqw,22px);border-top:1px solid var(--line);background:var(--black)}
+#autotech .fh-bottom .fh-profiles{margin-inline-start:auto;margin-inline-end:2cqw}
+#autotech .fh-dialog{position:relative;width:min(100%,490px);max-height:100%;overflow:auto;scrollbar-width:thin;padding:18px 27px 24px;border:1px solid #ffffff2c;background:linear-gradient(125deg,#152235,#09121f);border-radius:13px;box-shadow:0 16px 50px #0006}
+#autotech .fh-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+#autotech .fh-top img{width:85px;height:auto}
+#autotech .fh-top :is(button,a){border-radius:50%;width:44px;height:44px;background:#ffffff0b;flex:none}
+#autotech .fh-content{display:grid;gap:11px}
+#autotech .fh-content h2{font-size:28px}
+#autotech .fh-content p{font-size:16px}
+#autotech .fh-content .fh-select{min-height:46px;padding:7px 0;border-bottom:1px solid var(--line);justify-content:space-between;gap:15px;text-align:right;font-weight:480;line-height:1.4}
+#autotech .fh-select svg{color:var(--gold)}
+#autotech .fh-content .fh-cta{font-size:16px;min-height:48px;margin-top:7px}
+#autotech .fh-content .fh-text{color:var(--gold);font-size:15px;justify-self:start}
+#autotech .fh-content .fh-message{padding:16px;background:#050d18;border-radius:8px;white-space:pre-line;line-height:1.8;color:var(--cream)}
+#autotech .fh-content .fh-note{color:var(--gold);font-size:14px}
+#autotech .fh-content .fh-statement{font-size:21px;direction:ltr;text-align:right;color:var(--cream);overflow-wrap:anywhere}
+#autotech .fh-content .fh-statement+span{font-size:15px;direction:ltr;text-align:right;color:var(--body);overflow-wrap:anywhere}
+#autotech .fh-banner{height:155px;width:100%;border-radius:8px;margin-bottom:6px;object-position:50% 45%}
+#autotech .fh-dialog[data-state=zoom]{width:min(100%,780px);background:#09111a}
+#autotech .fh-zoom-img{width:100%;max-height:calc(100cqh - 230px);height:clamp(270px,40cqw,430px);object-fit:contain;background:#02050b;border-radius:5px}
+@container shay4 (max-width:720px){
+ #autotech .fh-scroll{--edge:4.8cqw;scrollbar-width:none;scroll-padding-top:66px}
+ #autotech .fh-header{height:65px;gap:0}
+ #autotech .fh-header nav,#autotech .fh-header .fh-call bdi{display:none}
+ #autotech .fh-header .fh-menu{display:inline-flex}
+ #autotech .fh-header .fh-menu,#autotech .fh-short .fh-call,#autotech .fh-profiles :is(button,a){width:44px;height:44px;font-size:16px}
+ #autotech .fh-header .fh-menu{font-size:19px}
+ #autotech .fh-brand img{width:88px}
+ #autotech .fh-hero{padding-block:25px 24px}
+ #autotech .fh-hero h1{font-size:clamp(30px,9.1cqw,47px);margin:11px 0 10px;line-height:1.09}
+ #autotech .fh-hero em{display:block}
+ #autotech .fh-hero p{max-width:22em;margin-inline:auto;font-size:clamp(15px,4cqw,18px)}
+ #autotech .fh-location,#autotech .fh-eyebrow{font-size:14px}
+ #autotech .fh-eyebrow{margin-bottom:10px}
+ #autotech .fh-services{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6cqw;margin-top:20px}
+ #autotech .fh-tile{height:clamp(174px,50cqw,286px);padding:0 3.2cqw 3cqw}
+ #autotech .fh-tile img{height:70%}
+ #autotech .fh-tile:before{background:linear-gradient(0deg,#050a12 4%,#080f1a 31%,#080f1abf 42%,#060b131c 65%,transparent 80%)}
+ #autotech .fh-tile b{font-size:clamp(16.5px,4.75cqw,27px);line-height:1.22;letter-spacing:-.034em}
+ #autotech .fh-tile>span{gap:3px;font-size:clamp(12.6px,3.46cqw,17px);line-height:1.35;letter-spacing:-.01em}
+ #autotech .fh-more{font-size:clamp(13px,3.45cqw,17px);gap:6px;margin-top:1.2cqw}
+ #autotech .fh-actions{gap:5px 16px;flex-wrap:wrap;margin-top:19px}
+ #autotech .fh-cta{padding:.79em 1em;gap:.55em}
+ #autotech .fh-text{font-size:14px;gap:.42em}
+ #autotech .fh-about{display:block}
+ #autotech .fh-about>.sg-landscape{height:clamp(216px,63cqw,318px);width:100%;object-position:28% 50%}
+ #autotech .fh-about:before{height:clamp(218px,64cqw,321px);background:linear-gradient(0deg,#0a111d 2%,#0a111db3 16%,transparent 49%)}
+ #autotech .fh-story{width:100%;padding:clamp(181px,55cqw,278px) var(--edge) 29px}
+ #autotech .fh-story p{font-size:16px;margin-top:13px}
+ #autotech .fh-story h3{margin-top:21px;font-size:20px}
+ #autotech .fh-story h3+p{margin-top:9px}
+ #autotech .fh-story :is(button,a){margin-top:13px}
+ #autotech .fh-projects,#autotech .fh-process,#autotech .fh-faq,#autotech .fh-contact,#autotech .fh-network{padding:37px var(--edge)}
+ #autotech .fh-sectionbar{align-items:start;flex-direction:column;gap:12px;margin-bottom:21px}
+ #autotech .fh-filters{gap:3px;flex-wrap:wrap}
+ #autotech .fh-filters :is(button,a){font-size:clamp(13.7px,3.9cqw,17px);padding:6px 2.3cqw;min-height:44px}
+ #autotech .fh-jobs{grid-template-columns:1fr;gap:25px}
+ #autotech figcaption{gap:3px;margin-top:11px}
+ #autotech .fh-swap{bottom:8px;right:8px}
+ #autotech .fh-swap :is(button,a){min-height:44px;padding:.5em 1em}
+ #autotech .fh-photo>:is(button,a) svg{top:8px;left:8px}
+ #autotech .fh-network{display:block;padding-block:32px 23px}
+ #autotech .fh-network h2{font-size:27px}
+ #autotech .fh-netlinks{display:grid;grid-template-columns:1fr;gap:0;margin-top:21px}
+ #autotech .fh-netlinks :is(button,a){font-size:17px;justify-content:start;gap:14px;padding:15px 0;border:0;border-top:1px solid var(--line)}
+ #autotech .fh-netlinks span{display:flex;align-items:center;justify-content:space-between;flex:1;gap:9px}
+ #autotech .fh-netlinks svg:last-child{align-self:center;margin-top:0}
+ #autotech .fh-netlinks bdi{font-size:14px}
+ #autotech .fh-process ol{grid-template-columns:1fr;gap:19px;margin-top:24px}
+ #autotech .fh-process li{grid-template-columns:34px 1fr;gap:3px 7px;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+ #autotech .fh-process li:before{border:0;padding:0;grid-row:1/3}
+ #autotech .fh-process li b,#autotech .fh-process li span{grid-column:2}
+ #autotech .fh-extra{flex-wrap:wrap;gap:1px 15px;margin-top:22px;padding-top:19px;font-size:14px}
+ #autotech .fh-extra>span{width:100%;font-size:16px;border:0}
+ #autotech .fh-extra :is(button,a)+:is(button,a):before{display:none}
+ #autotech .fh-faq{display:flex;flex-direction:column;gap:16px}
+ #autotech .fh-questions summary{padding:17px 0 17px 29px}
+ #autotech .fh-questions p{padding:0 0 18px 20px;font-size:16px}
+ #autotech .fh-contact h2{margin:13px 0 14px}
+ #autotech .fh-contact .fh-actions{flex-direction:column;gap:9px}
+ #autotech .fh-contact .fh-call{font-size:18px}
+ #autotech .fh-bottom{padding:17px var(--edge) 20px;flex-wrap:wrap;gap:14px}
+ #autotech .fh-bottom .fh-profiles{margin:0}
+ #autotech .fh-bottom>span{display:none}
+ #autotech .fh-bottom .fh-text{font-size:14px}
+ #autotech .fh-dialog{padding:15px 19px 21px}
+ #autotech .fh-banner{height:144px}
+ #autotech .fh-zoom-img{height:clamp(290px,110cqw,455px)}
+}
+@container shay4 (max-width:367px){
+ #autotech .fh-short .fh-call{display:none}
+ #autotech .fh-header .fh-brand img{width:79px}
+ #autotech .fh-hero{padding-block:20px}
+ #autotech .fh-services{gap:9px;margin-top:15px}
+ #autotech .fh-actions{flex-direction:column;align-items:stretch;gap:2px;margin-top:14px}
+ #autotech .fh-tile{padding:0 2.5cqw 10px}
+ #autotech .fh-tile b{font-size:clamp(15px,4.9cqw,18px)}
+ #autotech .fh-tile>span{font-size:clamp(12px,3.58cqw,13px)}
+ #autotech .fh-hero h1{font-size:clamp(29px,9.4cqw,34px)}
+ #autotech .fh-bottom .fh-profiles{display:none}
+ #autotech .fh-filters :is(button,a){padding-inline:1.25cqw}
+ #autotech .fh-netlinks :is(button,a){gap:9px}
+ #autotech .fh-netlinks span{display:grid;gap:2px}
+ #autotech .fh-netlinks bdi{text-align:right}
+}
+@container shay4 (max-width:330px){
+ #autotech .fh-tile>span>span:nth-child(2){display:none}
+ #autotech .fh-tile{height:157px}
+ #autotech .fh-tile img{height:76%}
+ #autotech .fh-tile:before{background:linear-gradient(0deg,#070d16 25%,#080f1abf 35%,transparent 62%)}
+ #autotech .fh-tile b{font-size:clamp(14px,4.95cqw,17px)}
+ #autotech .fh-hero p{max-width:16em}
+}
+#autotech .fh-dialog[data-state=zoom] h2{font-size:22px}
+@media(hover:hover){
+ #autotech .fh-product :is(button,a):hover,#autotech .fh-netlinks :is(button,a):hover b,#autotech .fh-questions summary:hover{color:var(--gold)}
+ #autotech .fh-product .fh-cta:hover{color:#10141a;background:#f3d697}
+ #autotech .fh-product .fh-swap [aria-pressed=true]:hover{color:#10141a}
+ #autotech .fh-product .fh-tile:hover{color:var(--body)}
+ #autotech .fh-tile:hover:after{box-shadow:inset 0 0 0 1px #e7c380a1}
+ #autotech .fh-tile:hover img,#autotech .fh-photo>:is(button,a):hover img{transform:scale(1.035)}
+ #autotech .fh-tile:hover .fh-more svg{transform:translateX(-5px)}
+}
+@media(prefers-reduced-motion:reduce){#autotech .fh-product *{transition:none!important;animation:none!important}#autotech .fh-tile:hover img,#autotech .fh-photo>:is(button,a):hover img,#autotech .fh-tile:hover .fh-more svg{transform:none}}
+@container shay4 (min-width:721px) and (max-width:940px){
+ #autotech .fh-header nav{gap:1.37cqw}
+ #autotech .fh-header nav [data-jump=contact]{display:none}
+ #autotech .fh-services{gap:1.17cqw}
+ #autotech .fh-tile{padding-inline:1.2cqw}
+ #autotech .fh-tile>span{font-size:13.5px}
+ #autotech .fh-netlinks{gap:1.2cqw}
+ #autotech .fh-netlinks :is(button,a){padding-inline-start:1.3cqw}
+ #autotech .fh-netlinks svg:last-child{display:none}
+ #autotech .fh-story{width:57%}
+ #autotech .fh-about:before{background:linear-gradient(270deg,#0a111d 46%,#0a111dda 54%,#0a111d22 75%)}
+}
+
+#autotech .fh-product{height:clamp(644px,73cqw,764px)}
+#autotech .fh-header{background:#060a11}
+#autotech .fh-header nav [data-open=directory]{gap:.4em}
+#autotech .fh-header nav [data-open=directory] svg{width:.88em;height:.88em;color:var(--gold)}
+#autotech .fh-header nav .sv-follow-nav{color:var(--gold)}
+#autotech .sv-mast{position:relative;isolation:isolate;min-height:clamp(405px,44cqw,689px);overflow:hidden;background:#0a111d;display:flex;align-items:center}
+#autotech .sv-beauty{position:absolute;inset:0 auto 0 0;width:80%;height:100%;object-position:35% 22%;z-index:-2;filter:brightness(var(--light))}
+#autotech .sv-pages:not([data-section=media]) .sv-beauty{width:67%;object-position:44% 50%}
+#autotech .sv-pages[data-section=sound] .sv-beauty{object-position:32% 50%}
+#autotech .sv-mast:before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(270deg,#080e18 0%,#080e18fc 28%,#080e18ed 38%,#080e18bd 46%,#080e183d 57%,transparent 69%),linear-gradient(0deg,#080e18a6,transparent 22%)}
+#autotech .sv-copy{width:50%;padding:2.2cqw var(--edge) 3cqw 0}
+#autotech .sv-crumb{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:clamp(14px,1.42cqw,19px);line-height:1.42}
+#autotech .sv-crumb :is(button,a){color:var(--body);min-height:44px}
+#autotech .sv-crumb svg{width:1em;height:1em}
+#autotech .sv-copy h1{font-size:clamp(41px,5.8cqw,91px);font-weight:660;line-height:1.12;letter-spacing:-.041em;margin:.9cqw 0}
+#autotech .sv-value{font-size:clamp(18px,2.2cqw,32px);font-weight:490;line-height:1.39;color:var(--gold);text-wrap:pretty;letter-spacing:-.02em}
+#autotech .sv-copy p{max-width:37cqw;margin-top:1.34cqw;font-size:clamp(16px,1.78cqw,24px);line-height:1.55;text-wrap:pretty}
+#autotech .sv-copy .fh-actions{justify-content:flex-start;gap:2.2cqw;margin-top:2.4cqw;flex-wrap:wrap}
+#autotech .sv-copy .fh-cta{padding:.77em 1.25em}
+#autotech .sv-location{margin-top:2.4cqw;color:#c7cfdc;display:flex;align-items:center;gap:8px;font-size:clamp(14px,1.4cqw,19px)}
+#autotech .sv-location svg{color:var(--gold)}
+#autotech .fh-network{padding:2.25cqw var(--edge);background:linear-gradient(110deg,#0e192a,#14253b 62%,#111d30);border-block-color:#ebc47830}
+#autotech .fh-network h2{font-size:clamp(20px,2.38cqw,36px);line-height:1.26}
+#autotech .fh-network .fh-text{color:var(--gold);font-size:clamp(14px,1.46cqw,20px);min-height:40px}
+#autotech .fh-netlinks svg:first-child,#autotech .sv-guide svg:first-child{width:1.8em;height:1.8em}
+#autotech .fh-netlinks [data-social=ig] svg:first-child,#autotech .sv-guide[data-social=ig] svg:first-child{color:#ff90bb}
+#autotech .fh-netlinks [data-social=fb] svg:first-child,#autotech .sv-guide[data-social=fb] svg:first-child{color:#78afff}
+#autotech .fh-netlinks [data-social=tt] svg:first-child,#autotech .sv-guide[data-social=tt] svg:first-child{color:#fff;filter:drop-shadow(-1px -1px 0 #29e5e3) drop-shadow(1px 1px 0 #f45172)}
+#autotech .fh-netlinks :is(button,a){transition:transform .18s}
+#autotech .sv-choices,#autotech .sv-gallery,#autotech .sv-feed{padding:5.5cqw var(--edge)}
+#autotech .sv-paths{margin-top:2.9cqw;display:grid;grid-template-columns:39% 1fr;gap:4.9cqw;align-items:start}
+#autotech .sv-tabs{display:grid;border-bottom:1px solid var(--line)}
+#autotech .sv-tabs :is(button,a){min-height:clamp(62px,6.25cqw,98px);justify-content:space-between;position:relative;gap:12px;width:100%;border-top:1px solid var(--line);padding:1.18cqw .9cqw;color:var(--body);font-weight:490;font-size:clamp(17px,1.78cqw,25px)}
+#autotech .sv-tabs :is(button,a) svg{color:#a9b7ca;transition:transform .22s}
+#autotech .sv-tabs :is(button,a)[aria-pressed=true]{color:var(--gold);padding-inline-start:1.55cqw;font-weight:650;background:linear-gradient(270deg,#d6b36c16,transparent)}
+#autotech .sv-tabs :is(button,a)[aria-pressed=true] svg{color:currentColor}
+#autotech .sv-tabs :is(button,a)[aria-pressed=true]:before{content:"";position:absolute;inset:17% 0 17% auto;width:2px;background:var(--gold)}
+#autotech .sv-advice{padding-top:.78cqw}
+#autotech .sv-advice h3{font-size:clamp(22px,2.58cqw,35px);letter-spacing:-.03em}
+#autotech .sv-advice p{margin:.85cqw 0 1.52cqw;line-height:1.65}
+#autotech .sv-req{font-size:clamp(15px,1.5cqw,21px);color:var(--body);line-height:1.62}
+#autotech .sv-req b{display:block;color:var(--cream);margin-bottom:3px}
+#autotech .sv-advice :is(button,a){color:var(--gold);margin-top:1.25cqw;font-size:clamp(15px,1.5cqw,21px)}
+#autotech .sv-gallery{background:#0d1725;border-block:1px solid var(--line)}
+#autotech .sv-photo-note,#autotech .sv-feed .fh-sectionbar p{font-size:clamp(15px,1.5cqw,21px);max-width:32cqw;color:var(--low);text-wrap:pretty}
+#autotech .sv-gallery .fh-jobs{row-gap:3.25cqw}
+#autotech .fh-photo img[data-img=kia]{object-position:50% 33%}
+#autotech .fh-photo img[data-img=broken],#autotech .fh-photo img[data-img=fixed]{object-position:50% 42%}
+#autotech .sv-process{background:var(--bg)}
+#autotech .sv-feed{border-block:1px solid var(--line);background:linear-gradient(158deg,#0e1a2a,#111e31 60%,#0c1522)}
+#autotech .sv-feed .fh-sectionbar p{max-width:31cqw}
+#autotech .sv-feed-list{display:grid;gap:2.3cqw;grid-template-columns:repeat(3,minmax(0,1fr))}
+#autotech .sv-post{width:100%;aspect-ratio:4/5;overflow:hidden;border-radius:var(--round);position:relative;display:flex;border:1px solid var(--line);background:#070b11}
+#autotech .sv-post img{width:100%;height:100%;object-fit:contain;transition:transform .28s}
+#autotech .sv-post svg{position:absolute;top:10px;left:10px;color:white;background:#050911ce;border-radius:100%;width:33px;height:33px;padding:7px}
+#autotech .sv-guide{min-height:52px;display:flex;justify-content:flex-start;gap:1cqw;align-items:center;font-size:clamp(15px,1.58cqw,22px);font-weight:570;padding-top:1.28cqw;width:100%}
+#autotech .sv-guide svg:last-child{margin-inline-start:auto;width:1em;height:1em;color:var(--gold)}
+#autotech .sv-siblings{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:2.5cqw;background:#0a1019;border-top:1px solid var(--line);padding:2cqw var(--edge);font-size:clamp(14px,1.45cqw,19px)}
+#autotech .sv-siblings b{color:var(--gold)}
+#autotech .sv-siblings :is(button,a){gap:.45em;min-height:44px}
+#autotech .sv-siblings :is(button,a) svg{width:1em;height:1em;color:var(--gold)}
+#autotech .sv-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#autotech .sv-directory :is(button,a){display:grid;justify-items:start;gap:3px;min-width:0;grid-template-columns:1fr;font-size:16px}
+#autotech .sv-directory img{width:100%;height:clamp(81px,10cqw,110px);border-radius:5px}
+#autotech .fh-dialog[data-state=poster]{width:min(100%,490px);background:#0a131f}
+#autotech .fh-dialog[data-state=poster] h2{font-size:20px}
+#autotech .sv-poster-img{width:100%;height:clamp(340px,44cqw,455px);object-fit:contain}
+#autotech .fh-dialog[data-state=zoom] .fh-zoom-img{max-height:none;height:clamp(256px,39cqw,425px)}
+#autotech .fh-story h2{font-size:clamp(28px,3.45cqw,50px)}
+#autotech .fh-story h3+p{margin-top:1cqw}
+@media(hover:hover){
+ #autotech .fh-netlinks :is(button,a):hover{transform:translateY(-3px)}
+ #autotech .sv-post:hover img{transform:scale(1.02)}
+ #autotech .sv-tabs :is(button,a):hover svg{transform:translateX(-5px)}
+ #autotech .sv-directory :is(button,a):hover b{color:var(--gold)}
+}
+@container shay4 (max-width:720px){
+ #autotech .sv-mast{display:block;min-height:0;background:#080e18}
+ #autotech .sv-pages .sv-mast .sv-beauty{height:clamp(180px,56cqw,311px);width:100%;object-position:40% 46%}
+ #autotech .sv-pages[data-section=media] .sv-mast .sv-beauty{object-position:30% 32%}
+ #autotech .sv-mast:before{height:clamp(182px,56.4cqw,314px);background:linear-gradient(0deg,#080e18 1%,#080e18db 10%,#080e1822 34%,transparent 54%)}
+ #autotech .sv-copy{padding:clamp(140px,46cqw,267px) var(--edge) 23px;width:100%}
+ #autotech .sv-crumb{gap:8px;font-size:13px}
+ #autotech .sv-crumb :is(button,a){color:var(--cream)}
+ #autotech .sv-copy h1{font-size:clamp(31px,9.45cqw,52px);margin:1px 0 5px;line-height:1.16}
+ #autotech .sv-value{font-size:clamp(17.5px,4.85cqw,24px);line-height:1.38}
+ #autotech .sv-copy p{max-width:29em;font-size:16px;margin-top:10px}
+ #autotech .sv-copy .fh-actions{gap:4px 15px;margin-top:17px}
+ #autotech .sv-copy .fh-cta{padding-inline:.94em}
+ #autotech .sv-location{font-size:14px;margin-top:14px;gap:6px}
+ #autotech .fh-network{padding:16px var(--edge) 19px}
+ #autotech .fh-network>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ #autotech .fh-network h2{font-size:clamp(17px,4.96cqw,26px)}
+ #autotech .fh-network .fh-text{font-size:13.5px;min-height:44px}
+ #autotech .fh-netlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center;margin-top:8px}
+ #autotech .fh-netlinks :is(button,a){display:grid;justify-content:center;justify-items:center;align-content:center;border:none;padding:1px;gap:7px;font-size:15px}
+ #autotech .fh-netlinks :is(button,a)+:is(button,a){border-inline-start:1px solid var(--line)}
+ #autotech .fh-netlinks svg:last-child,#autotech .fh-netlinks :is(button,a) bdi{display:none}
+ #autotech .fh-netlinks svg:first-child{width:27px;height:27px}
+ #autotech .sv-choices,#autotech .sv-gallery,#autotech .sv-feed{padding:36px var(--edge)}
+ #autotech .sv-paths{grid-template-columns:1fr;gap:18px;margin-top:21px}
+ #autotech .sv-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;border:0}
+ #autotech .sv-tabs :is(button,a),#autotech .sv-tabs :is(button,a)[aria-pressed=true]{min-height:62px;line-height:1.35;font-size:15px;padding:9px 11px;justify-content:center;text-align:center;border:1px solid var(--line);border-radius:6px}
+ #autotech .sv-tabs :is(button,a)[aria-pressed=true]{border-color:var(--gold);background:#e4c17c15}
+ #autotech .sv-tabs :is(button,a) svg,#autotech .sv-tabs :is(button,a)[aria-pressed=true]:before{display:none}
+ #autotech .sv-tabs :is(button,a):last-child:nth-child(odd){grid-column:1/-1;min-height:48px}
+ #autotech .sv-advice h3{font-size:21px}
+ #autotech .sv-advice p{margin:10px 0 12px}
+ #autotech .sv-advice :is(button,a){margin-top:12px}
+ #autotech .sv-photo-note,#autotech .sv-feed .fh-sectionbar p{max-width:none;font-size:15px}
+ #autotech .sv-gallery .fh-jobs{row-gap:25px}
+ #autotech .sv-feed-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2cqw}
+ #autotech .sv-guide{flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:14px;line-height:1.27;padding:13px 0 0;text-align:center}
+ #autotech .sv-guide span{max-width:6em;text-wrap:balance}
+ #autotech .sv-guide svg:last-child{display:none}
+ #autotech .sv-post svg{width:23px;height:23px;left:4px;top:4px;padding:4px}
+ #autotech .sv-contact .fh-location{font-size:14px}
+ #autotech .sv-contact .fh-location:before,#autotech .sv-contact .fh-location:after{display:none}
+ #autotech .sv-siblings{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding-block:23px}
+ #autotech .sv-siblings b{grid-column:1/-1;margin-bottom:8px}
+ #autotech .sv-siblings :is(button,a){justify-content:start;font-size:15px}
+ #autotech .sv-poster-img{height:auto;max-height:450px}
+ #autotech .fh-dialog[data-state=zoom] .fh-zoom-img{height:clamp(270px,96cqw,440px)}
+ #autotech .sv-directory :is(button,a){font-size:14px}
+ #autotech .fh-story h3+p{margin-top:10px}
+}
+@container shay4 (max-width:370px){
+ #autotech .sv-copy .fh-actions{flex-direction:column;align-items:stretch;gap:0}
+ #autotech .sv-location{margin-top:5px;font-size:13px}
+ #autotech .sv-copy{padding-bottom:18px}
+ #autotech .sv-choices h2,#autotech .sv-gallery h2,#autotech .sv-feed h2{font-size:26px}
+ #autotech .fh-netlinks :is(button,a){font-size:14px}
+ #autotech .sv-tabs :is(button,a),#autotech .sv-tabs :is(button,a)[aria-pressed=true]{font-size:14px;padding:8px}
+ #autotech .sv-guide{font-size:13px}
+ #autotech .sv-siblings :is(button,a){font-size:14px;gap:3px}
+}
+@container shay4 (max-width:330px){
+ #autotech .fh-network>div:first-child{justify-content:center;flex-direction:column;gap:1px}
+ #autotech .fh-network .fh-text{min-height:44px}
+ #autotech .fh-network .fh-netlinks{margin-top:0}
+ #autotech .sv-copy h1{font-size:29px}
+ #autotech .sv-copy p{font-size:15px}
+ #autotech .sv-directory b{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #autotech .fh-netlinks :is(button,a):hover,#autotech .sv-tabs :is(button,a):hover svg,#autotech .sv-post:hover img{transform:none}
+}
+@container shay4 (min-width:721px) and (max-width:950px){
+ #autotech .sv-copy{width:52%;padding-block:2cqw 3cqw}
+ #autotech .sv-copy .fh-actions{gap:14px}
+ #autotech .sv-copy .fh-cta{padding-inline:1em;font-size:14px}
+ #autotech .sv-copy p{max-width:42cqw}
+ #autotech .sv-scroll{font-size:14px}
+ #autotech .sv-copy h1{font-size:5.5cqw}
+ #autotech .sv-value{font-size:2.08cqw}
+ #autotech .sv-guide{font-size:15px}
+ #autotech .sv-photo-note{max-width:31cqw}
+ 
+}
+
+#autotech .sx-urgent{border-bottom:1px solid #ddbd7e3d;background:#151e2c}
+#autotech .sx-urgent>:is(button,a){width:100%;padding:5px var(--edge);min-height:44px;display:flex;justify-content:center;align-items:center;gap:2cqw;font-size:clamp(14px,1.5cqw,22px);line-height:1.4}
+#autotech .sx-urgent :is(button,a)>span{display:flex;align-items:center;gap:1.4cqw}
+#autotech .sx-urgent :is(button,a)>span>span{color:var(--body)}
+#autotech .sx-urgent b{display:inline-flex;gap:.5em;color:var(--gold);align-items:center;white-space:nowrap;border-inline-start:1px solid #ddbd7e77;padding-inline-start:2cqw;line-height:1.12}
+#autotech .sx-urgent :is(button,a):hover b{text-decoration:underline;text-underline-offset:.25em}
+#autotech .sx-urgent svg{width:1em;height:1em}
+#autotech .fh-hero{padding-block:2.85cqw 3cqw}
+#autotech .fh-services{margin-top:2.8cqw}
+#autotech .fh-hero .fh-actions{margin-top:2.55cqw}
+#autotech .fh-content .sx-hours{color:var(--gold);font-weight:600}
+#autotech .sx-times{display:grid;grid-template-columns:1fr 1fr;max-width:690px;margin:26px auto 0;padding:20px 0 12px;border-block:1px solid var(--line);font-size:clamp(15px,1.62cqw,21px);color:var(--body)}
+#autotech .sx-times>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 9px}
+#autotech .sx-times>div+div{border-inline-start:1px solid var(--line)}
+#autotech .sx-times :is(button,a){color:var(--gold);font-weight:580;min-height:44px;gap:7px}
+#autotech .sx-times b{font-size:1.1em;margin-bottom:4px}
+#autotech .sx-times span bdi{display:inline-block;margin-inline-start:3px}
+#autotech .sx-rest{margin-top:15px;color:var(--gold);min-height:44px}
+#autotech .fh-filters{flex-wrap:wrap}
+#autotech .sv-post>svg{display:none}
+#autotech .sv-feed-list article{min-width:0}
+#autotech .sv-post:hover img{transform:none;filter:brightness(1.07)}
+#autotech .fh-dialog[data-state=poster] .fh-cta{margin-top:16px}
+#autotech .fh-dialog[data-state=poster] .fh-text{margin-top:8px;min-height:44px}
+#autotech .fh-dialog[data-state=poster] h2{font-size:clamp(19px,2.35cqw,28px)}
+#autotech .fh-photo img[data-img=reverse]{object-position:50% 48%}
+@container shay4 (max-width:720px){
+ #autotech .sx-urgent>:is(button,a){gap:6px;justify-content:space-between;min-height:55px;font-size:14px}
+ #autotech .sx-urgent :is(button,a)>span{display:grid;gap:1px;text-align:right}
+ #autotech .sx-urgent :is(button,a)>span>span{font-size:clamp(13px,3.5cqw,15px)}
+ #autotech .sx-urgent b{gap:5px;padding-inline-start:3cqw;line-height:1.5}
+ #autotech .fh-hero{padding-block:19px 20px}
+ #autotech .fh-services{margin-top:17px}
+ #autotech .fh-hero .fh-actions{margin-top:15px}
+ #autotech .sx-times{grid-template-columns:1fr;padding-block:18px 5px;gap:16px;margin-top:20px}
+ #autotech .sx-times>div+div{border-inline-start:none;border-top:1px solid var(--line);padding-top:16px}
+ #autotech .fh-filters{display:grid;grid-template-columns:1fr 1.42fr;width:100%}
+ #autotech .fh-filters :is(button,a){padding-inline:2px;line-height:1.2}
+ #autotech .sx-rest{font-size:15px;text-align:right}
+ #autotech .fh-extra{gap:1px 12px}
+}
+@container shay4 (max-width:350px){
+ #autotech .sx-urgent>:is(button,a){padding-inline:3cqw;gap:3px}
+ #autotech .sx-urgent b{padding-inline-start:1.9cqw;font-size:13.5px;gap:4px}
+ #autotech .sx-urgent :is(button,a)>span>span{font-size:12.6px}
+}
+@media (pointer:coarse){
+ #autotech .fh-swap :is(button,a),#autotech .fh-product .fh-text{min-height:44px}
+}
+
+
+#autotech .fh-profiles [data-social=ig] svg{color:#ff90bb}
+#autotech .fh-profiles [data-social=fb] svg{color:#78afff}
+#autotech .fh-profiles [data-social=tt] svg{filter:drop-shadow(-1px -1px 0 #29e5e3) drop-shadow(1px 1px 0 #f45172)}
+@container shay4 (min-width:721px){
+ #autotech .fh-tile{height:clamp(232px,27cqw,435px)}
+ #autotech .fh-hero{padding-block:2.3cqw 2.35cqw}
+ #autotech .fh-hero .fh-actions{margin-top:2.1cqw}
+ #autotech .fh-services{margin-top:2.45cqw}
+ #autotech .fh-network{padding-block:1.85cqw}
+}
+@container shay4 (min-width:331px) and (max-width:720px){
+ #autotech .fh-tile{height:clamp(163px,47cqw,270px)}
+ #autotech .fh-hero .fh-actions{gap:2px 12px}
+}
+#autotech .fh-contact .sx-times .sx-link{direction:ltr}
+
+
+#autotech .fh-content .sm-large{position:relative;overflow:hidden;isolation:isolate;width:100%}
+#autotech .fh-photo [data-expand] img.sm-out,#autotech .sm-large img.sm-out{position:absolute;inset:0;z-index:1;pointer-events:none}
+#autotech .fh-photo [data-expand] svg{z-index:2}
+#autotech .fh-photo [data-expand]>img:not(.sm-out){position:relative}
+#autotech .fh-hero h1 em{font-style:normal}
+#autotech[data-motion=off] .fh-product *,#autotech[data-motion=off] .fh-product *::after,#autotech[data-motion=off] .fh-product *::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+#autotech[data-motion=off] .fh-tile:hover img,#autotech[data-motion=off] .fh-photo>:is(button,a):hover img,#autotech[data-motion=off] .fh-tile:hover .fh-more svg,#autotech[data-motion=off] .fh-netlinks :is(button,a):hover,#autotech[data-motion=off] .sv-tabs :is(button,a):hover svg,#autotech[data-motion=off] .sv-post:hover img{transform:none!important}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #autotech[data-motion=on] .fh-tile{transition:transform .22s cubic-bezier(.2,.65,.25,1),box-shadow .22s}
+ #autotech[data-motion=on] .fh-tile:is(:hover,:focus-visible){transform:translateY(-3px);box-shadow:0 7px 20px #01040a4d}
+ #autotech[data-motion=on] .fh-tile:is(:hover,:focus-visible) img{transform:scale(1.032)}
+ #autotech[data-motion=on] .fh-tile img{transition:transform .32s cubic-bezier(.2,.68,.27,1)}
+}
+@media (forced-colors:none){
+ @supports ((background-clip:text) or (-webkit-background-clip:text)){
+  #autotech[data-motion=on] .sm-glint{background-color:var(--gold);background-image:linear-gradient(108deg,var(--gold) 37%,#f9dba0 43%,#fff6de 49%,#ffebc4 51%,var(--gold) 62%);background-size:330% 100%;background-repeat:no-repeat;background-position:0 50%;-webkit-background-clip:text;background-clip:text;color:transparent}
+ }
+}
+
+
+
+
+#autotech[data-motion=on] .fh-header::after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--gold);transform-origin:right center;transform:scaleX(var(--sg-read,0));pointer-events:none}
+#autotech[data-motion=on] .sg-landscape>img{transform:translate3d(0,var(--sg-pan,0px),0) scale(1.115);opacity:var(--sg-fade,1);transform-origin:center center}
+#autotech .sg-landscape{overflow:hidden}#autotech .sg-landscape>img{width:100%;height:100%;object-position:inherit}#autotech[data-motion=on] .sg-words{position:relative}
+#autotech .sg-words:focus-within,#autotech .sg-work:focus-within,#autotech .sg-post:focus-within{opacity:1!important;translate:none!important}
+
+
+
+@container shay4 (max-width:720px){
+ #autotech[data-motion=on] .sg-landscape>img{transform-origin:50% 100%;transform:translate3d(0,var(--sg-pan,0px),0) scale(1.105);mask-image:linear-gradient(black 75%,transparent 100%)}
+}
+
+#autotech .fh-product,#autotech .fh-scroll{height:auto;overflow:visible}
+#autotech .fh-scroll{position:relative}
+#autotech .fh-product{min-height:100vh}
+#autotech .fh-header{z-index:10}
+#autotech .fh-product a{text-decoration:none}
+#autotech .fh-product .fh-cta:focus-visible{outline:3px solid #131c26;outline-offset:-5px}
+#autotech .fh-header .fh-brand:focus-visible,#autotech .fh-bottom .fh-brand:focus-visible{outline-offset:0}
+#autotech .bottom-legal{padding:10px var(--edge) 15px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--low);background:var(--black)}
+#autotech .bottom-legal a{min-height:38px}
+#autotech .not-found{min-height:80vh;padding-block:25vh}
+#autotech .not-found h1{font-size:clamp(28px,5vw,60px);font-weight:650}
+#autotech .fh-dialog{position:fixed;inset:0;box-sizing:border-box;max-width:calc(100vw - 30px);max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);margin:auto;direction:rtl;color:var(--cream);font:inherit;overscroll-behavior:contain}
+#autotech .fh-dialog::backdrop{background:#010811ce}
+#autotech .fh-dialog:not([open]){display:none}
+#autotech .fh-dialog .fh-top{position:sticky;top:-18px;background:#111e2e;z-index:2;padding-block:10px;margin-top:-10px;margin-bottom:10px}
+#autotech .fh-dialog .fh-top button:focus-visible{outline:2px solid var(--gold)}
+#autotech .fh-content .sm-large{min-width:0;max-width:100%}
+#autotech .fh-dialog .sm-large img{display:block;max-width:100%;object-fit:contain}
+#autotech .fh-dialog[data-state=poster] .sv-poster-img{max-height:60vh;max-height:60dvh}
+#autotech .site-menu a[aria-current=page] b{color:var(--gold)}
+#autotech .fh-content .fh-select[href^="tel:"]{color:var(--gold)}
+#autotech .sv-advice .lost-key{display:flex;justify-content:start;color:var(--cream);font-size:16px;min-height:44px}
+#autotech .fh-swap button{min-height:44px}
+#autotech .fh-gallery,#autotech .action-details,#autotech .fh-jobs figure,#autotech .fh-content{min-width:0}
+#autotech .fh-product .action-details{align-self:start}
+#autotech .fh-product .sg-landscape img{pointer-events:none}
+#autotech .fh-product .fh-hero .fh-tile img{user-select:none}
+#autotech:not(.interactive) .fh-product :is(.fh-filters,.sv-tabs,.fh-swap,.fh-menu,[data-menu]){display:none}
+#autotech:not(.interactive) .fh-product .sv-paths{display:block}
+#autotech:not(.interactive) .fh-product .sv-advice[hidden]{display:block!important;margin-block:20px}
+#autotech:not(.interactive) .fh-product .fh-jobs[hidden]{display:grid!important;margin-top:24px}
+#autotech:not(.interactive) .fh-product .sx-rest[hidden]{display:inline-flex!important}
+@media(max-width:720px){
+ #autotech .fh-dialog{margin:auto auto max(10px,env(safe-area-inset-bottom));max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);max-width:calc(100vw - 20px)}
+ #autotech .fh-dialog .fh-top{top:-15px}
+ #autotech .bottom-legal{justify-content:center;font-size:13px}
+ #autotech .fh-product .fh-contact .fh-cta{height:auto}
+}
+@container shay4 (min-width:721px) and (max-width:848px){
+ #autotech .fh-header nav{font-size:13px;gap:1.3cqw}
+ #autotech .fh-header .fh-call bdi{display:none}
+ #autotech .fh-header .fh-call{min-width:40px}
+ #autotech .fh-header{gap:1.25cqw}
+ #autotech .fh-hero .fh-tile b{font-size:2.45cqw}
+ #autotech .fh-hero .fh-tile>span{font-size:1.52cqw}
+ #autotech .fh-network .fh-netlinks{gap:1.1cqw}
+ #autotech .fh-netlinks button,#autotech .fh-netlinks a{font-size:15px}
+ #autotech .fh-network h2{font-size:19px}
+ #autotech .fh-network .fh-netlinks bdi{font-size:12px}
+ #autotech .fh-projects .fh-filters button{padding-inline:6px;font-size:14px}
+ #autotech .sv-guide{font-size:14px}
+}
+@media(min-width:1100px) and (min-aspect-ratio:7/5){
+ #autotech .fh-header{height:clamp(68px,8.45vh,91px)}
+ #autotech .fh-hero{padding-block:clamp(18px,2.6vh,32px)}
+ #autotech .fh-hero h1{font-size:clamp(48px,min(5.2cqw,7.2vh),80px);margin:1.05vh 0 .85vh}
+ #autotech .fh-hero p{font-size:clamp(18px,2.45vh,25px)}
+ #autotech .fh-services{margin-top:clamp(19px,2.7vh,34px)}
+ #autotech .fh-tile{height:clamp(279px,min(27cqw,35vh),425px)}
+ #autotech .fh-tile b{font-size:clamp(22px,min(2.23cqw,3.35vh),32px)}
+ #autotech .fh-tile>span{font-size:clamp(15px,2.1vh,21px)}
+ #autotech .fh-hero .fh-actions{margin-top:clamp(16px,2.45vh,32px)}
+ #autotech .fh-hero .fh-cta{min-height:50px;font-size:clamp(16px,2.25vh,21px);padding-block:.57em}
+ #autotech .fh-network{padding-block:clamp(12px,1.85vh,27px)}
+ #autotech .fh-network h2{font-size:clamp(21px,3vh,34px)}
+ #autotech .fh-network .fh-netlinks a{padding-block:.65cqw}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#autotech .fh-product *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{#autotech .fh-product [style]{opacity:1!important;transform:none!important;translate:none!important}#autotech .fh-header{position:static}}
+@container shay4 (min-width:721px){#autotech .site-menu .fh-select:nth-of-type(n+3){display:none}}
+@media(min-width:1100px) and (max-height:780px) and (min-aspect-ratio:7/5){
+ #autotech .fh-tile{height:clamp(244px,34vh,270px);padding-bottom:1.35cqw}
+ #autotech .fh-hero .fh-services{margin-top:17px}
+ #autotech .fh-hero .fh-tile>span{gap:4px}
+ #autotech .fh-hero .fh-tile b{font-size:clamp(21px,3.25vh,26px)}
+ #autotech .fh-hero .fh-tile img{height:76%}
+}
+@media (min-width:1950px){#autotech{max-width:1920px;margin-inline:auto}}
+
