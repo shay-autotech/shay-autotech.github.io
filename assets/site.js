@@ -294,3 +294,22 @@ const hero=all('.fh-tile img,.sv-beauty');
 const imagesReady=Promise.allSettled(hero.map(i=>i.decode?i.decode():Promise.resolve()));
 Promise.race([imagesReady,new Promise(r=>setTimeout(r,230))]).then(introduce);
 })();
+
+/* Measurement notice and on/off choice */
+(()=>{
+const KEY='sa-measure',NOTE='sa-note-seen';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const off=()=>get(KEY)==='off';
+const clear=()=>{for(const c of document.cookie.split(';')){const n=c.split('=')[0].trim();if(n.indexOf('_ga')===0){for(const d of ['',';domain='+location.hostname,';domain=.'+location.hostname])document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d}}};
+const btn=document.querySelector('[data-measure-toggle]'),state=document.querySelector('[data-measure-state]');
+const paint=()=>{if(!btn)return;btn.textContent=off()?'להפעיל מדידה':'לכבות מדידה';state.textContent=off()?'המדידה כבויה בדפדפן הזה.':'המדידה פועלת.'};
+if(btn){paint();btn.addEventListener('click',()=>{if(off()){set(KEY,'on')}else{set(KEY,'off');clear()}set(NOTE,'1');paint();const n=document.querySelector('.sa-note');if(n)n.remove()})}
+if(get(NOTE)||off())return;
+const base=document.querySelector('script[src$="assets/site.js"]').getAttribute('src').replace('assets/site.js','');
+const n=document.createElement('section');n.className='sa-note';n.setAttribute('aria-label','הודעה על מדידת שימוש באתר');
+n.innerHTML='<p>האתר מודד את השימוש בו בעזרת <bdi dir="ltr">Google Analytics</bdi> וקובצי <bdi dir="ltr">Cookie</bdi>, כדי לשפר אותו. <a href="'+base+'privacy/">מדיניות פרטיות</a></p><div><button type="button" data-ok>הבנתי</button><button type="button" data-no>בלי מדידה</button></div>';
+n.querySelector('[data-ok]').addEventListener('click',()=>{set(NOTE,'1');n.remove()});
+n.querySelector('[data-no]').addEventListener('click',()=>{set(KEY,'off');set(NOTE,'1');clear();n.remove();paint()});
+document.body.appendChild(n);
+})();
