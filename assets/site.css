@@ -617,10 +617,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #f4
 #autotech .fh-product .sv-legal-btn,.sa-note button{min-height:44px;padding:8px 18px;border:1px solid var(--gold);border-radius:6px;background:transparent;color:var(--gold);font:inherit;font-weight:600;cursor:pointer}
 #autotech .fh-product .sv-legal-btn:hover,.sa-note button:hover{background:#e7c3801f}
 #autotech .fh-product .sv-legal .fh-text{margin-top:26px;display:inline-flex}
-.bottom-legal a[href*="privacy"],.bottom-legal a[aria-current]{display:inline-flex;align-items:center;color:var(--low);text-decoration:underline;text-underline-offset:3px}
+.bottom-legal a[href*="privacy"],.bottom-legal a[href*="accessibility"],.bottom-legal a[aria-current]{display:inline-flex;align-items:center;color:var(--low);text-decoration:underline;text-underline-offset:3px}
 .sa-note{position:fixed;inset-inline:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:#101d2d;border-top:1px solid var(--line,#ffffff22);color:#f8f6f0;font-size:15px;line-height:1.5;font-family:Heebo,Arial,sans-serif;direction:rtl}
 .sa-note p{margin:0;max-width:640px}
 .sa-note a{color:#e7c380;text-decoration:underline;text-underline-offset:3px}
 .sa-note div{display:flex;gap:10px}
 .sa-note button{border-color:#e7c380;color:#e7c380;font-size:15px}
 .sa-note button[data-ok]{background:#e7c380;color:#10141a}
+#autotech .fh-product .sv-legal ul{margin-top:10px;padding-inline-start:22px;list-style:disc}
+#autotech .fh-product .sv-legal li{margin-top:6px;list-style:disc}
