@@ -305,6 +305,13 @@ const clear=()=>{for(const c of document.cookie.split(';')){const n=c.split('=')
 const btn=document.querySelector('[data-measure-toggle]'),state=document.querySelector('[data-measure-state]');
 const paint=()=>{if(!btn)return;btn.textContent=off()?'להפעיל מדידה':'לכבות מדידה';state.textContent=off()?'המדידה כבויה בדפדפן הזה.':'המדידה פועלת.'};
 if(btn){paint();btn.addEventListener('click',()=>{if(off()){set(KEY,'on')}else{set(KEY,'off');clear()}set(NOTE,'1');paint();const n=document.querySelector('.sa-note');if(n)n.remove()})}
+/* Counts taps on WhatsApp and phone links. Nothing about the visitor or the message is sent. */
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');
+ if(!a||off()||typeof window.gtag!=='function')return;
+ const area=a.closest('section[id],dialog[id],header,footer');
+ window.gtag('event',a.protocol==='tel:'?'phone_click':'whatsapp_click',{place:area?area.id||area.tagName.toLowerCase():'top'});
+},true);
 if(get(NOTE)||off())return;
 const base=document.querySelector('script[src$="assets/site.js"]').getAttribute('src').replace('assets/site.js','');
 const n=document.createElement('section');n.className='sa-note';n.setAttribute('aria-label','הודעה על מדידת שימוש באתר');
