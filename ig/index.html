@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+/* Google tag (Analytics). Not loaded for visitors who turned measurement off. */
+(function(){try{if(localStorage.getItem('sa-measure')==='off')return}catch(e){}
+var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-WFR73LR6';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<meta name="robots" content="noindex">
+<title>שי אוטוטק בוואטסאפ</title>
+<meta name="description" content="שולחים דגם רכב ושנת ייצור, ומקבלים הצעת מחיר משי.">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="שי אוטוטק">
+<meta property="og:title" content="שי אוטוטק בוואטסאפ">
+<meta property="og:description" content="שולחים דגם רכב ושנת ייצור, ומקבלים הצעת מחיר משי.">
+<meta property="og:url" content="https://shay-autotech.github.io/ig/">
+<meta property="og:image" content="https://shay-autotech.github.io/assets/share-home.jpg">
+<style>
+@font-face{font-family:ShayPage;src:url(../assets/fonts/heebo-he.woff2) format("woff2");font-weight:400 800;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;font-display:swap}
+@font-face{font-family:ShayPage;src:url(../assets/fonts/heebo-lt.woff2) format("woff2");font-weight:400 800;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+2190-2199;font-display:swap}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;box-sizing:border-box;background:#080d15;color:#f8f6f0;font:400 17px/1.5 ShayPage,Arial,sans-serif;text-align:center}
+img{width:min(230px,64vw);height:auto}
+h1{margin:0;font-size:24px;font-weight:700}
+a.go{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:6px;background:#e7c380;color:#10141a;font-weight:650;text-decoration:none}
+a.go:focus-visible{outline:3px solid #f8f6f0;outline-offset:3px}
+p{margin:0;color:#b7c1ce;font-size:15px}
+p a{color:inherit}
+</style>
+</head>
+<body>
+<img src="../assets/logo.webp" alt="שי אוטוטק">
+<h1>פותחים לך את הוואטסאפ</h1>
+<a class="go" id="go" href="https://wa.me/972506917701?text=%D7%A9%D7%9C%D7%95%D7%9D%20%D7%A9%D7%99%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%90%D7%99%D7%A0%D7%A1%D7%98%D7%92%D7%A8%D7%9D%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8.%0A%D7%93%D7%92%D7%9D%20%D7%94%D7%A8%D7%9B%D7%91%20%D7%95%D7%A9%D7%A0%D7%AA%20%D7%99%D7%99%D7%A6%D7%95%D7%A8%3A%20%0A%D7%9E%D7%94%20%D7%A6%D7%A8%D7%99%D7%9A%3A%20">לא נפתח? לוחצים כאן</a>
+<p>אפשר גם להתקשר: <a href="tel:+972506917701"><bdi dir="ltr">050-6917701</bdi></a></p>
+<p><a href="../privacy/">מדיניות פרטיות</a></p>
+<script>
+/* Opens WhatsApp with the message ready, and counts the tap that led here once.
+   Nothing about the visitor or the message is sent. */
+(function(){
+var link=document.getElementById('go').href,left=false;
+function go(){if(left)return;left=true;location.replace(link)}
+if(typeof window.gtag!=='function'){go();return}
+/* Back from WhatsApp shows this page again: do not count or open it a second time. */
+var nav=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+if(nav&&nav.type==='back_forward')return;
+gtag('event','whatsapp_click',{place:'instagram',transport_type:'beacon',event_callback:go,event_timeout:1200});
+setTimeout(go,1500);
+})();
+</script>
+</body>
+</html>
